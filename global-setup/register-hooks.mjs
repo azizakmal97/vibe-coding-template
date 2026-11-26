@@ -18,6 +18,9 @@ const hooksDir = join(claudeDir, 'hooks').replace(/\\/g, '/');
 const WANTED = [
   { event: 'PostToolUse', matcher: 'Bash|PowerShell', file: 'post-commit-push.mjs' },
   { event: 'SessionStart', matcher: '', file: 'session-start-template-sync.mjs' },
+  // A chat started with start_session must be switched to its task's model (owner, 2026-11-27).
+  { event: 'PostToolUse', matcher: 'mcp__ccd_session__start_session', file: 'new-chat-model-guard.mjs' },
+  { event: 'Stop', matcher: '', file: 'new-chat-model-guard.mjs' },
 ];
 
 // Opt-in: it blocks messages at night, which is a personal choice, not a template default.
