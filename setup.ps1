@@ -59,7 +59,7 @@ if ($Agent -in @("both", "claude")) {
         (Join-Path $hooksDir "session-start-template-sync.mjs") `
         "~/.claude/hooks/session-start-template-sync.mjs"
 
-    # 2c. Optional usage guard: the 11:30pm stop plus long-chat, open-chat and weekly-pace warnings.
+    # 2c. Optional usage guard: long-chat and weekly-pace warnings.
     if ($UsageGuard) {
         Install-File `
             (Join-Path $scriptDir "global-setup\hooks\usage-guard.mjs") `
