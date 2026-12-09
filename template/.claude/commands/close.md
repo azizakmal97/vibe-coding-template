@@ -21,6 +21,12 @@ step; say "nothing to do" for a step that has none, never skip it silently.
    - Where the repo has a weekly "Security Scan" workflow:
      `gh run list --workflow "Security Scan" --limit 1`. Red goes under STILL OWED
      (it runs weekly, so `/check-ci`'s last five runs miss it).
+   - Graph: if the repo ships `scripts/graphify-bootstrap.mjs`, run it after the
+     last commit (`node scripts/graphify-bootstrap.mjs`). It self-skips when the
+     graph is under 7 days old with the same source files, or the repo has fewer
+     than 50 source files, so it is cheap. This is the refresh that still happens
+     when commits were made outside Claude Code, where the SessionStart and
+     post-commit hooks never fire.
 2. **Project records.** Update only what this session changed:
    - `PROGRESS.md`: tick finished bullets, mark the active phase, add a resume
      note (`continue from bullet N; last touched <file>`) for anything unfinished.
