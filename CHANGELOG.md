@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format is based on
 ## [Unreleased]
 
 ### Changed
+- **Human figures need natural dressed proportions.** The motion, video and Blender skills ban tube/capsule bodies and stick arms in reels; use approved dressed artwork and check every human at full size.
 - **Night block removed from usage guard.** Owner request (2026-11-28). `shouldBlock()` now always returns false. Long-chat and pace-check warnings remain.
 - **New `/close` wording.** Owner's words (2026-11-21): the command and skill description now reads "Update all related files and do proper closing before i close and delete this session and start on new session, so the new session get the context to continue." Changed in every active repo too.
 - **Short replies by default.** Owner rule (2026-11-19): no essays. A new output style, `.claude/output-styles/owner-short.md`, is on in `settings.json` (answer first, about 5 short plain lines, no recap), and `user-prompt-owner-rule.js` repeats it with every message. `AGENTS.md` rule 17 covers other tools, and `/update-template` now copies `output-styles/`. Rolled out to all 13 active repos.

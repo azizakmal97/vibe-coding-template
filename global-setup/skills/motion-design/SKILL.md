@@ -10,6 +10,7 @@ This skill decides **what the motion looks like**. The tools and the pipeline (B
 Research behind it (2026-10-22): heygen-com/hyperframes skills `motion-doctrine` + `cut-the-curve` (Apache-2.0), the yihui-dev/awesome-opus5-5-videos prompt collection (ideas paraphrased, prompts belong to their creators), and motion-design write-ups (GSAP eases, Ken Burns, Vox/Johnny Harris map work, short-form retention).
 
 ## Owner rules (all projects)
+- **Human figures: natural dressed anatomy only.** Tube/capsule bodies and stick arms are banned in reels. Reuse approved dressed artwork with natural body and arm proportions; if none fits, get or make proper dressed artwork, never improvise a primitive figure. Check every human at full size before delivery.
 - **Design, graphics and video editing run on Opus 5.5 or Fable** (owner rule, 2026-10-25; Fable added 2026-11-13): never Sonnet, Haiku or GLM, never handed down to a cheaper subagent. Effort varies: high for a new look, lower for an edit to a settled one.
 - **No black-outline text.** Clean type on panels or pills with soft shadows (owner rejected outlined text, 2026-10-22: "looks like noobs design").
 - **"3D" means a real lit scene** with a moving camera. Lines sliding over a picture get rejected (owner, 2026-10-22/23).
