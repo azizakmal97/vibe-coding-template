@@ -26,7 +26,9 @@ step; say "nothing to do" for a step that has none, never skip it silently.
      graph is under 7 days old with the same source files, or the repo has fewer
      than 50 source files, so it is cheap. This is the refresh that still happens
      when commits were made outside Claude Code, where the SessionStart and
-     post-commit hooks never fire.
+     post-commit hooks never fire. If it prints `unknown command`, or
+     `GRAPH_REPORT.md` did not change even though source files did, this repo's
+     copy is old: say so and tell the owner to run `/update-template` here once.
 2. **Project records.** Update only what this session changed:
    - `PROGRESS.md`: tick finished bullets, mark the active phase, add a resume
      note (`continue from bullet N; last touched <file>`) for anything unfinished.
