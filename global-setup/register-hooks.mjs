@@ -21,6 +21,9 @@ const WANTED = [
   // A chat started with start_session must be switched to its task's model (owner, 2026-11-27).
   { event: 'PostToolUse', matcher: 'mcp__ccd_session__start_session', file: 'new-chat-model-guard.mjs' },
   { event: 'Stop', matcher: '', file: 'new-chat-model-guard.mjs' },
+  // Finished child chats get archived, not left in the sidebar (owner, 2026-12-11).
+  { event: 'UserPromptSubmit', matcher: '', file: 'close-child-chats.mjs' },
+  { event: 'Stop', matcher: '', file: 'close-child-chats.mjs' },
 ];
 
 // Opt-in: it blocks messages at night, which is a personal choice, not a template default.
