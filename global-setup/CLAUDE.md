@@ -264,8 +264,16 @@ spawn a subagent, or bail.
 as soon as you finish with it, in every browser, including a window started from the
 shell. Check before ending any turn.
 
-**Close child sessions (owner rule, 2026-11-07).** A session you started gets archived
-as soon as its task is finished and checked. Never leave one open.
+**Close child sessions (owner rule, 2026-11-07; hook since 2026-12-11).** A session you started gets archived
+as soon as its task is finished and checked. Never leave one open: finished chats clutter the owner's
+sidebar. The `close-child-chats.mjs` hook lists the still-open ones on every message and holds the
+turn until you have checked them.
+
+**Subagent first, new chat second (owner rule, 2026-12-11: "i can't see what i really need to read").**
+A piece of the current job goes to a subagent (Agent tool): it stays grouped under this chat and
+reports only here. Open a new chat only for a big job of its own the owner may want to watch, or when
+this chat is past 300k. A child chat reports only to the chat that started it, never to its siblings;
+the top chat sends the owner one short summary.
 
 **No stuck background shells (owner rule, 2026-11-06).** A forgotten PowerShell job
 ate a CPU core and RAM for 2+ hours. Every background command gets a hard time limit
