@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format is based on
 ## [Unreleased]
 
 ### Changed
+- **Chats close their finished child chats.** New global hook `close-child-chats.mjs` (UserPromptSubmit + Stop, registered by `register-hooks.mjs`) lists the chats a chat started that are still open and holds the turn until it has checked them. Owner (2026-12-11): finished chats cluttered the sidebar. Global rules add "subagent first, new chat second": child chats report only to the chat that started them.
 - **Human figures need natural dressed proportions.** The motion, video and Blender skills ban tube/capsule bodies and stick arms in reels; use approved dressed artwork and check every human at full size.
 - **Night block removed from usage guard.** Owner request (2026-11-28). `shouldBlock()` now always returns false. Long-chat and pace-check warnings remain.
 - **New `/close` wording.** Owner's words (2026-11-21): the command and skill description now reads "Update all related files and do proper closing before i close and delete this session and start on new session, so the new session get the context to continue." Changed in every active repo too.
