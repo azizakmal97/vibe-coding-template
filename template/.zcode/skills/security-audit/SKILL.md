@@ -42,8 +42,8 @@ hardening note, never a finding.
 | `quick` | Default. Small app, or a re-audit after fixes | parent recon, 3 hunters, 1 verifier per candidate |
 | `standard` | First audit of an app with logins plus money, health data or several users per workspace; or the owner asks | parent recon, 5-7 hunters, 1 critic pass, 1 verifier per candidate |
 
-Models: parent, hunters, critic and verifiers run on **Opus 5.5 · high**. The
-"obvious things" hunter is a literal checklist and may run on **Sonnet 5.5 · medium**.
+Models: parent, hunters, critic and verifiers run on **Opus 5.6 · high**. The
+"obvious things" hunter is a literal checklist and may run on **Sonnet 5.6 · medium**.
 State the profile and the agent count before Phase 2. When the budget runs out,
 stop and record the run as `incomplete` with the uncovered ledger rows. Never present
 a partial run as a clean one.
@@ -215,8 +215,8 @@ Write `AUDIT-<date>.md` from the verified records only, so prose and JSON never 
 
 - Add a `⬜ SEC-<date> Security fixes` phase, ordered by severity. One bullet per
   confirmed finding: fingerprint, fix, regression test, and a model + effort tag. Auth,
-  sessions, money, tenant isolation and patient data are **Opus 5.5 · high**. Other
-  fixes are **Sonnet 5.5 · medium**. Each fix is a bug fix: failing test first, then the fix.
+  sessions, money, tenant isolation and patient data are **Opus 5.6 · high**. Other
+  fixes are **Sonnet 5.6 · medium**. Each fix is a bug fix: failing test first, then the fix.
 - A `critical` or `high` finding that is live in production goes to the top of the
   roadmap, ahead of feature work, and the owner hears about it in chat in plain words.
 - Each `needs_validation` owner check goes on the phase's `Waiting on owner` line, as

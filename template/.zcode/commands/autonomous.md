@@ -34,7 +34,7 @@ Rule 4 of the global model rule (`~/.claude/CLAUDE.md` section 1, ZCode:
 `~/.zcode/AGENTS.md`) says a session only executes work assigned to its own
 model. Inside this loop a mismatch defers the work instead of stopping the loop.
 
-**This session's model** is the one named in your system prompt (e.g. Opus 5.5,
+**This session's model** is the one named in your system prompt (e.g. Opus 5.6,
 GLM-5.3). On Claude Code that is the one line
 `You are powered by the model named <X>. The exact model ID is <id>.` and nothing
 else: after a model switch from the phone, the app's own line

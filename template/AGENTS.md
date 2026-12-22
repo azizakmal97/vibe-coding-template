@@ -98,8 +98,8 @@ See `PROGRESS.md`. If a phase is `🟡 in-progress`, follow the 9-step resume pr
 
 ## Model Selection per Task
 
-Every plan, phase and task carries a model and an effort. The lineup, prices,
-benchmark notes and the rules (declare the model and effort before the first tool
+Every plan, phase and task carries a model and an effort. The lineup
+and the rules (declare the model and effort before the first tool
 call, run only the work your session's model owns, escalate once when a check fails)
 live in one place: the global rule, `~/.claude/CLAUDE.md` section 1 "Model Selection
 per Task" (ZCode: `~/.zcode/AGENTS.md`, built from the same file). When that rule is

@@ -9,7 +9,7 @@ Project rules win over this file: the project's own local skill names its script
 
 ## Owner rules (all projects)
 - **Human figures: natural dressed anatomy only.** Tube/capsule bodies and stick arms are banned in reels. Reuse approved dressed artwork with natural body and arm proportions; if none fits, get or make proper dressed artwork, never improvise a primitive figure. Check every human at full size before delivery. This does not ban medical anatomy models.
-- **Design, graphics and video editing run on Opus 5.5 or Fable** (owner rule, 2026-10-25; Fable added 2026-11-13): never Sonnet, Haiku or GLM, never handed down to a cheaper subagent. Effort varies: high for a new look, lower for an edit to a settled one.
+- **Design, graphics and video editing run on Opus 5.6 or Fable** (owner rule, 2026-10-25; Fable added 2026-11-13): never Sonnet, Haiku or GLM, never handed down to a cheaper subagent. Effort varies: high for a new look, lower for an edit to a settled one.
 - **Exact geometry and anatomy come from Blender or code**, never from an image model (owner rule, permanent). Flow drafts the look; Blender draws what must be right.
 
 ## 0. Review gate: every render, every time

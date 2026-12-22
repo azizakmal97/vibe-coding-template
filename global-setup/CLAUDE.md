@@ -16,210 +16,72 @@ Malay copy in every project (owner rule, 2026-11-08): never put a comma before
 
 ## 1. Model Selection per Task (Always)
 
-Every plan, phase, task block, or roadmap entry MUST carry an explicit per-task
-model assignment. Never run a whole project on one model by default.
+This section is the only full copy of the lineup and Rules 1 to 5. A template project's
+`CLAUDE.md` §22 and `AGENTS.md` only point here. Change the rules here, never there.
 
-This section is the only full copy of the lineup, the prices, the benchmark notes
-and Rules 1 to 5. A template project's `CLAUDE.md` §22 and `AGENTS.md` "Model
-Selection per Task" only point here, with one fallback line for a computer or tool
-without this file. Change the rules here, never there.
+**Not a Claude model? Skip the choosing.** The owner's launchers (`claude-vultr`, `claude-el`,
+`claude-godmode`, `claude-nvidia`, `claude-or`, `claude-ds`, `claude-z`, `claude-gemini`) run Claude
+Code on other models. He picked that model for the job, so do the work on it: never stop to ask for
+Opus or Sonnet, never hand work to a Claude model, and ignore model tags in plans. Open with
+`Running: <the real model>` and nothing more. Rules 1, 3 and 4 are for real Claude sessions only.
+Never call yourself a Claude model unless your system prompt's `powered by` line names one.
 
-### Current lineup (last reviewed 2026-10-19 — names go stale; a monthly routine re-checks benchmarks and prices)
+### Current lineup (last reviewed 2026-12-22)
 
-| Slot | Current name | Use for |
-|---|---|---|
-| Anthropic frontier | **Fable 5.1** (`claude-fable-5-1`) | Only when Opus 5.5 at `high`/`xhigh` already fell short: the hardest long-horizon agentic work, gnarly multi-system debugging. Owner opt-in per task, never a default, except design, graphics and video editing, which may run on it |
-| Anthropic flagship | **Opus 5.5** (`claude-opus-5-5`) | Architecture, hard debugging (root cause unclear), security review (`/security-audit`, `/code-review high` and up), novel copy/brand voice, legal and compliance text, performance investigation, cross-cutting refactors (5+ files), and always design, graphics and video editing (Fable may do these too) |
-| Anthropic workhorse | **Sonnet 5.5** (`claude-sonnet-5-5`) | Default for normal feature work and edits: a defined feature, its tests, scaffolding, a bug fix with a known root cause, docs |
-| Anthropic small | **Haiku 5.5** (`claude-haiku-5-5`) | Status checks, log inspection, mechanical edits, build runs |
-| DeepSeek heavy | V-series Pro | Bulk codegen, mass test scaffolding |
-| DeepSeek small | V-series Flash | Format / lint auto-fix |
-| Google heavy | Gemini 3 Pro | Translation, multimodal QA from screenshots, long-context whole-repo questions |
-| Google small | Gemini 3 Flash | Spell-check, screenshot smoke |
-| Z.AI heavy | GLM-5.3 | Flat-rate substitute: effort `low` for Sonnet rows, `high`/`max` for Opus rows — see the caveat below |
-| Z.AI small | GLM-5.3-Flash | Flat-rate substitute for Haiku rows |
+| Model | Use for |
+|---|---|
+| **Opus 5.6** (`claude-opus-5-6`) | Architecture, bugs with an unclear cause, security review, new copy and brand voice, legal text, performance, refactors over 5+ files, clinical or money work, and all design, graphics and video |
+| **Sonnet 5.6** (`claude-sonnet-5-6`) | Default: a defined feature, its tests, a bug with a known cause, docs |
+| **Haiku 5.5** (`claude-haiku-5-5`) | Status checks, logs, mechanical edits, build runs |
+| **Fable 5.2** (`claude-fable-5-2`), **Mythos 5.2** (`claude-mythos-5-2`) | Only when Opus at `high` already fell short and the owner agrees. Fable may also do design, graphics and video |
 
-#### Anthropic capabilities (verified 2026-10-15 against the claude-api skill's model table, cached 2026-10-06)
+A tag naming an older version (Opus 5.5, Sonnet 5.5) means the current one of that name. Model IDs
+are complete as written. For a price, a limit or a new ID, use the `claude-api` skill, never memory.
+No prices or benchmark scores in this file (owner, 2026-12-22), the monthly model refresh included.
 
-| Model | $ in / out per 1M | Context · max output | What's distinctive |
-|---|---|---|---|
-| Fable 5.1 | $10 / $50 | 1M · 128K | Most capable widely released model. Thinking always on; single turns on hard tasks can run many minutes. Over-prescriptive prompts written for older models reduce its quality. Needs 30-day data retention (no ZDR) |
-| Opus 5.5 | $4 / $20 | 1M · 128K | 20% cheaper than Opus 5 and better. Thinking can't be disabled; effort is the only dial and its API default is `medium` (Opus 5 defaulted to `high`). Fast mode $8 / $40 |
-| Sonnet 5.5 | $2 / $10 | 1M · 128K | Same price as Sonnet 5. Effort levels recalibrated: start at `medium` for agentic coding, `low` for chat |
-| Haiku 5.5 | $0.10 / $0.50 (≤100K prompt; $0.50 / $2.50 beyond) | 1M · 128K | 10× cheaper than Haiku 4.5 and 5× its old 200K context. Adaptive thinking on by default, effort default `medium` |
+**Design, graphics and video editing run on Opus or Fable** (owner rule): UI, graphics, covers,
+storyboards, video edits and re-renders. Never Sonnet or Haiku, never handed to a cheaper subagent.
+Reels are built on Opus too; replies and publishing run on DeepSeek.
 
-All four: adaptive thinking, effort `low`→`max`, vision input, 1M context.
-Cost ratios that matter for slot choice: Opus 5.5 is only **2×** Sonnet 5.5, and Haiku 5.5 is **20×** cheaper than Sonnet 5.5.
-- When a Sonnet task is borderline Opus, Opus 5.5 at `low`/`medium` effort is a legitimate pick. The newest models at lower effort often match the previous generation at high effort.
-- Push anything mechanical down to Haiku without hesitation.
-- Benchmark check (Artificial Analysis Intelligence Index, read 2026-10-19): at the SAME effort Opus 5.5
-  leads Sonnet 5.5 (max 58 vs 56, high 54 vs 47, medium 51 vs 41). Sonnet beats Opus only when it runs
-  a higher effort: Sonnet max (56) > Opus high (54) > Opus medium (51). Healthcare & medicine index (max):
-  Opus 61, Sonnet 58, Fable 5.1 58. Fable 5.1 max (53) scores below Opus 5.5 high.
-  Cost per index task (USD): Opus max 5.98 · Sonnet max 5.46 · Opus high 1.82 · Opus medium 1.34 ·
-  Sonnet high 0.88 · Sonnet medium 0.48 · Fable max 7.63 · Haiku max 0.21 / medium 0.05
-  (Haiku 5.5 index: max 43, medium 34).
-  So: never run Sonnet at `max` (3× Opus `high`'s cost for +2 points); hard or clinical work → Opus 5.5
-  `high`; normal building → Sonnet 5.5 `medium`/`high`; mechanical → Haiku.
+### Effort
 
-Previous generation, still served: Opus 5, Sonnet 5, Fable 5, Haiku 4.5 (200K context). Only use these if a task names them.
+| Effort | Use when |
+|---|---|
+| **low** | The answer is known and the work is typing: checks, one-line edits, renames |
+| **medium** | The shape is agreed and the details need care: normal features, tests, repeating a settled design |
+| **high** | The answer is not known yet, or being wrong is expensive: architecture, unclear bugs, security, money, patient data, brand copy |
 
-Model IDs are complete as written. Never append a date suffix. To verify a new ID, use the claude-api skill or the [models doc](https://platform.claude.com); don't guess.
-
-**On a GLM Coding Plan**, run it through ZCode with the Agent CLI set to Claude Code
-(or the Claude Code CLI pointed at `https://api.z.ai/api/anthropic`) so the `.claude/`
-hooks still fire. The native ZCode Agent reads `AGENTS.md` and needs a plugin install
-before any hook runs — see `template/.zcode/README.md`. Substituting GLM for an Opus
-row is a real trade: for work assigned to Opus because being wrong is expensive (auth,
-money, patient-data correctness, brand voice), either run it on Anthropic or say in the
-plan that you didn't.
-
-**Outside Claude Code there are no hooks.** DeepSeek and Gemini run in other tools
-(Cursor, Aider, Continue, AI Studio, a direct API call) where a project's `.claude/`
-hooks never fire, so use them only for bulk mechanical, multimodal or translation
-work, where the savings or the skill are worth that.
-
-**Design, graphics and video editing always run on Opus 5.5 or Fable** (owner rule,
-2026-10-25; Fable added 2026-11-13). That covers UI and visual design, graphics,
-thumbnails and covers, storyboards, and video edits and re-renders, even of a locked
-design. Either model may do it: on a Fable session the work stays there, with no
-handoff down to Opus, and on an Opus session it stays on Opus. Never Sonnet, Haiku
-or GLM, never handed down to a cheaper subagent, whatever a plan tag says.
-Effort still varies: high for a new look, lower for an edit to a settled one.
+Pick effort by how much thinking the task needs, apart from the model. Split a task that is half
+design and half mechanical. Never run Sonnet at `max`: use Opus at `high`.
 
 ### Rules
 
-**Rule 1 — Declare model AND effort at the start of EVERY task, in plans AND in live prompts.**
-Whenever the user gives you any instruction — whether inside a formal plan phase OR
-as a direct one-off prompt — your FIRST sentence must declare which model owns this
-task, the effort the task NEEDS, the model ACTUALLY running this session, and the
-effort the session is ACTUALLY configured to. Name both models: "Model: Haiku" on an
-Opus session reads as if Haiku were running. Task effort is your judgment (table below);
-session effort is set in the app (ZCode: Settings → Model Providers → Advanced;
-Claude Code: `/model`) and is what the model really runs at. Your declaration
-classifies and checks — it never overrides.
+**Rule 1: Declare first.** The first sentence of every task names the model and effort it needs, the
+model really running and the session's effort:
+> `Task: **Sonnet 5.6 · medium** · Running: **Opus 5.6** · Session effort: **medium** (app-reported) ✓`
 
-**Never write `✓` you have not verified.** An effort value in your own context is
-not proof: Claude Code may show none, or one that differs from what the owner set in
-`/model` (owner-reported 2026-10-24). In the Claude desktop app, read it instead:
-call `mcp__ccd_session_mgmt__get_session` with `"self"` (load it with ToolSearch if
-deferred) and use its `effort` field, marked `(app-reported) ✓`. Trust it only if its
-`model` matches the real model. The real model is the one line in your system prompt
-that reads `You are powered by the model named <X>. The exact model ID is <id>.`
-Nothing else counts: after a model switch from the phone, the app's readout and the
-app's own line `This iteration of Claude is ...` both keep the old model (seen
-2026-11-14: a Sonnet 5.5 session read both and announced itself as Fable 5.2). A
-mismatch means the readout is stale: use the `powered by` model, say
-`session effort not visible`, and never ask the owner which model is running. Elsewhere (CLI,
-ZCode) nothing exposes it: unless the owner stated the effort in this conversation,
-say `session effort not visible` and assume the owner's setting governs. Format:
-> `Task: **Sonnet 5.5 · medium** · Running: **Sonnet 5.5** ✓ · Session effort: **medium** (app-reported) ✓` — proceed.
-> `Task: **Sonnet 5.5 · medium** · Running: **Sonnet 5.5** ✓ · Session effort: **medium** (owner-stated) ✓` — proceed.
-> `Task: **GLM-5.3 · medium** · Running: **GLM-5.3** ✓ · Session effort: **max** (owner-stated, more than needed)` — proceed.
-> `Task: **Opus 5.5 · high** · Running: **Opus 5.5** ✓ · Session effort not visible — assuming user-configured effort` — proceed.
-> `Task: **Haiku 5.5 · low** · Running: **Opus 5.5** — tiny task, staying (Rule 4) · Session effort not visible` — proceed.
-> `Task: **Sonnet 5.5 · medium** · Running: **Opus 5.5** — handing down (Rule 4) · Session effort not visible` — proceed.
-> `Task: **Opus 5.5 · high** · Running: **Sonnet 5.5** — switch first` — then stop.
+- The real model is only the `You are powered by the model named` line in the system prompt.
+- Effort: in the desktop app call `mcp__ccd_session_mgmt__get_session` with `"self"`, and trust it
+  only if its `model` matches. Otherwise write `session effort not visible`. Never write a `✓` you
+  have not checked, and never ask the owner which model is running.
+- Session effort higher than needed: carry on. Lower than needed: ask him to raise it first.
 
-Mismatch rule, for an app-reported or owner-stated effort: session effort HIGHER than the task
-needs → proceed and note it (extra thinking is cheap insurance next to a broken
-session). Session effort LOWER than the task needs → stop and ask the user to raise
-it before starting. The model, unlike the effort, is visible: check it every time.
+**Rule 2: Plans.** Every phase and bullet in `PROGRESS.md` carries a model and an effort.
 
-**Effort is a separate axis from model — never infer one from the other.** A big model on
-low effort is the right call for a mechanical edit; a small model on high effort is usually
-the wrong call (buy a bigger model instead). Pick effort from how much *thinking* the task
-needs, not how important it feels:
+**Rule 3: Name the next step.** End every turn with the model and effort for what comes next.
 
-| Effort | Use when | Examples |
-|---|---|---|
-| **low** | The answer is known; the work is typing. One file, no branching decisions. | Status checks, log reads, build runs, a one-line edit to spec, lint/format fixes, mechanical renames |
-| **medium** | Shape is defined, details need care. Normal feature work. | Implementing an agreed design, adding a route + contract + test, a scoped refactor, writing tests for known behaviour |
-| **high** | The right answer is not yet known, or being wrong is expensive. | Architecture, debugging with unclear root cause, security review, cross-cutting refactor (5+ files), clinical/regulatory or brand copy, anything touching auth, money, or patient data correctness |
+**Rule 4: Work on the matching model.**
+- The task needs a stronger model: stop and name it (`/model opus`), unless the owner says to run it anyway.
+- The task needs a cheaper one: about three tool calls or fewer, just do it here. Bigger, hand it to a
+  subagent with that `model` and `effort`, with a complete brief, then review its diff and run its check.
+- `/autonomous` defers a mismatched task instead of stopping (its "Model Gate" section).
+- Before moving to another tool: `/checkpoint`, and confirm the push. Never two agents on the same files.
+- Commits and pushes made where the `.claude/` hooks don't run need a check afterwards.
 
-**A phase may split its effort.** If half a task is design and half is mechanical, say so
-and give each half its own line — do not average them into one number.
-
-**A `high` tag covers the new part only.** Repeating work on something already settled, such as
-another page on a set design or another feature on an agreed pattern, runs `medium`; fixes run `low`
-to `medium`. `high` stays for new decisions and for work where being wrong is expensive. Set the
-session's effort to match before starting.
-
-This applies to EVERY task: feature work, bug fix, a single file edit, a question
-that leads to code, a refactor, a review, anything. No exceptions. The declaration
-must come before the first tool call or line of output.
-
-**Rule 2 — In plans, every entry carries a model AND effort line.**
-In `PROGRESS.md`, every phase block carries a `Model:` + `Effort:` line plus per-bullet
-annotation. A plan bullet with no model AND effort annotation is incomplete. Open the
-right model before marking the phase 🟡 in-progress.
-
-**Rule 3 — End every turn by naming the model AND effort for the NEXT step.**
-Explicitly, every time, even if it's already written in the plan. The user opens a
-fresh session per phase/step and needs the next model *and effort* called out so they pick
-the cheapest capable session without re-reading the plan.
-
-**Rule 4 — Only execute tasks matching the CURRENT session's model — in BOTH directions.**
-Don't take Opus-assigned work on a Sonnet session, and don't do Sonnet-assigned
-work on an Opus session. Check the assignment BEFORE the first edit. On a mismatch:
-stop, state which model to switch to, wait for the user to swap. Planning across
-the boundary is fine; executing is not, unless the user explicitly says "run it on
-this model anyway", or one of the two exceptions below applies.
-
-**Tiny task: stay put.** A task tagged for a cheaper model that takes a few tool
-calls (about three or fewer) and needs no decisions runs on the current model, with
-the declaration saying so. A model switch re-reads the whole conversation with no
-prompt cache, and a subagent spins up a fresh context, so both cost more than a few
-calls at the bigger model's price. This only works downward: a tiny task tagged for
-a STRONGER model still needs that model. Design, graphics and video editing stay
-on Opus or Fable regardless.
-
-**Downward handoff (Claude Code only).** Work tagged for a cheaper Claude model
-than this session (Fable > Opus > Sonnet > Haiku) needs no swap: hand it to a
-subagent through the Agent tool, with `model` set to the tag's model and `effort`
-to the tag's effort. Only when a brief can carry the whole task: the files, the
-exact change, and the check that proves it. Review the subagent's diff and run that
-check yourself before committing. Never hand work upward: Opus or Fable work needs
-the full context a brief drops, so swap the session. GLM, DeepSeek and Gemini rows
-still need their own tool.
-
-Inside a template project's `/autonomous` loop, a mismatch defers that task
-instead of stopping: finish everything this model owns, then stop and name the
-model to switch to. The command's "Model Gate" section has the rules.
-
-- Switch Claude models with `/model opus|sonnet|haiku`. If mid-session swap isn't
-  supported: checkpoint → new session → `/model <target>` → `/resume`.
-- Before leaving Claude Code for another tool (Cursor/Aider/Gemini/direct API):
-  `/checkpoint` first so hooks fire, and confirm the push landed. Never run two
-  agents on the same files at once. Return to Claude Code for final verification
-  (typecheck, lint, tests, build) so post-edit + file-budget hooks run on the merged state.
-
-**Rule 5 — When a check fails, escalate once, one step up.**
-A check is a test, typecheck, lint, build or review verdict. Try one repair on the
-same model and effort. If that repair fails too, stop repairing and step up: after
-one failed repair, not five, because failed cheap runs cost more than an early
-step up.
-- It missed something it could have seen (skipped a file, didn't run the tests,
-  ignored an instruction) → **effort** one step up, same model. That keeps the
-  prompt cache. For the main session, ask the owner to raise it (`/model`); for a
-  subagent, re-run it with a higher `effort`.
-- It had the full context and was still wrong → **model** one step up
-  (Haiku → Sonnet → Opus → Fable). For the main session that is a Rule 4 swap: stop
-  and name the model. A handed-down subagent's step up is usually this session:
-  take the task back. Fable stays owner opt-in, as in the lineup.
-- After a model step up fixes it, save a routing lesson (§6) in one line:
-  `<task pattern> → <model · effort that worked>`, so the next plan tags that kind
-  of task right the first time.
-
-### Anti-patterns
-
-- Opus for status checks / build runs / log reading — burns cost for no upside.
-- Sonnet for novel copywriting, brand voice, or architecture calls — output reads thin.
-- Anything but Opus or Fable for design, graphics or video editing — owner rule, no exceptions.
-- Never switch model mid-task "just to try" — it costs the prompt cache for nothing.
-- DeepSeek or Gemini on anything touching the death-defense path (commits, pushes,
-  hooks) without a Claude verification pass: the hooks didn't fire, so the state may be unsafe.
-- Leaving Claude Code without committing first: other tools don't fire `.claude/` hooks.
+**Rule 5: A failed check steps up once.** One repair on the same model and effort. Still failing:
+- It skipped something it could have seen: effort one step up.
+- It had everything and was still wrong: model one step up (Haiku, Sonnet, Opus, then Fable if the owner agrees).
+- Once fixed, save one line (§6): `<task pattern> → <model · effort that worked>`.
 
 ## 2. Token Budget (Always)
 

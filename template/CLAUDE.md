@@ -277,12 +277,12 @@ See `rules/methodology.md` for concrete examples.
 
 The agent runs `/spec` itself before a new user-visible feature or anything touching money, auth or personal data, and `/done-check` itself before marking that phase done. The owner never types them.
 Run `/audit` to generate / refresh AUDIT_AND_ROADMAP.md at project-maturity milestones.
-Run `/security-audit` before launch, after big auth / money / sharing changes, and quarterly (Opus 5.5 · high; report in `docs/security/`).
+Run `/security-audit` before launch, after big auth / money / sharing changes, and quarterly (Opus 5.6 · high; report in `docs/security/`).
 Run `/handover` to generate / refresh the 5 plain-language docs.
 
 ## 22. Model Selection per Task
 
-The model lineup, prices, benchmark notes and Rules 1 to 5 live in one place: the
+The model lineup and Rules 1 to 5 live in one place: the
 global rule, `~/.claude/CLAUDE.md` section 1 "Model Selection per Task" (ZCode:
 `~/.zcode/AGENTS.md`, built from the same file). When that rule is loaded, it wins
 over the fallback in `AGENTS.md`. Do not copy its lineup or rules back here.
@@ -292,7 +292,7 @@ per Task" before the first task (it may lag behind the global rule).
 
 ### This project
 
-- **Project pin:** `.claude/settings.json` carries `"model": "claude-sonnet-5-5"` (or
+- **Project pin:** `.claude/settings.json` carries `"model": "claude-sonnet-5-6"` (or
   the current Sonnet), so every fresh session here opens on it unless `/model` overrides.
 - **Plans:** every phase block in `PROGRESS.md` carries a `Model:` and an `Effort:`
   line, plus a `(Model: <model> · <effort>)` tag on each bullet.
