@@ -19,18 +19,21 @@
  *   { "banned": [{ "pattern": "regex", "flags": "i", "message": "why", "exceptFiles": "regex" }],
  *     "allowedPhrases": ["a phrase the owner wrote and keeps"] }
  *
+ * From code: `textFindings(text, loadProjectRules(folder))` runs the copy rules on a string, for
+ * text that never becomes a file (a comment or reply a job is about to post).
+ *
  * Exit 0 = clean, 2 = findings (hooks surface stderr to the agent; CI fails).
  * Why this exists: the antislop skills load once and fade over a long session, so the
  * rules are enforced here instead of remembered.
  */
 
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, realpathSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const ROOT = process.cwd();
 const GATE_DIR = join(ROOT, 'anti-slop', 'gates');
-const RULES_FILE = join(ROOT, 'anti-slop', 'rules.json');
 const GATE_SECTIONS = ['Hard Gate', 'Purpose-Gate', 'Liveliness', 'Craftsmanship'];
 const MIN_TAP_PX = 44;
 const MIN_TEXT_CONTRAST = 4.5;
@@ -69,9 +72,11 @@ function isUserFacing(file) {
   return USER_FACING.some((re) => re.test(file)) && !NOT_USER_FACING.test(file);
 }
 
-function loadProjectRules() {
-  if (!existsSync(RULES_FILE)) return { banned: [], allowedPhrases: [] };
-  const raw = JSON.parse(readFileSync(RULES_FILE, 'utf8'));
+/** The project's own bans, from `anti-slop/rules.json` in its folder. */
+export function loadProjectRules(folder = ROOT) {
+  const rulesFile = join(folder, 'anti-slop', 'rules.json');
+  if (!existsSync(rulesFile)) return { banned: [], allowedPhrases: [] };
+  const raw = JSON.parse(readFileSync(rulesFile, 'utf8'));
   return {
     banned: (raw.banned || []).map((b) => ({
       re: new RegExp(b.pattern, b.flags || 'i'),
@@ -148,6 +153,22 @@ function checkProjectBans(text, file, rules, add) {
     const m = clean.match(ban.re);
     if (m) add('PROJECT', lineOf(text, m.index), `${ban.message} ("${m[0]}")`);
   }
+}
+
+// The rules about words, for any text: a page, a caption or one comment.
+function checkCopy(text, file, rules, add) {
+  checkDashes(text, add);
+  checkBuzzwords(text, rules.allowedPhrases, add);
+  checkGenericCtas(text, add);
+  checkMalayCommas(text, add);
+  checkProjectBans(text, file, rules, add);
+}
+
+/** The copy findings in a string: [{ rule, line, message }]. `name` is what `exceptFiles` in rules.json is matched against. */
+export function textFindings(text, rules, name = 'comment.txt') {
+  const findings = [];
+  checkCopy(text, name, rules, (rule, line, message) => findings.push({ rule, line, message }));
+  return findings;
 }
 
 function checkFocusOutline(text, add) {
@@ -281,11 +302,7 @@ function checkFile(file, gate, rules) {
   const isHtml = /\.html?$/i.test(file);
   const isCss = /\.(css|scss)$/i.test(file);
 
-  checkDashes(text, add);
-  checkBuzzwords(text, rules.allowedPhrases, add);
-  checkGenericCtas(text, add);
-  checkMalayCommas(text, add);
-  checkProjectBans(text, file, rules, add);
+  checkCopy(text, file, rules, add);
   checkFocusOutline(text, add);
   checkInfiniteAnimation(text, add);
 
@@ -326,4 +343,7 @@ function main() {
   process.exit(0);
 }
 
-main();
+// Run as a command, or imported for its text rules. Real paths, so a linked or differently cased
+// path still counts as the command: a check that silently did nothing would pass everything.
+const realPath = (path) => realpathSync(path).toLowerCase();
+if (process.argv[1] && realPath(process.argv[1]) === realPath(fileURLToPath(import.meta.url))) main();
