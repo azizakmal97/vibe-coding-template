@@ -46,7 +46,9 @@ step; say "nothing to do" for a step that has none, never skip it silently.
    never `rm`. Leave no subagent or side session running without telling the owner.
 5. **Final check.** Re-run `git status -sb` on every repo from step 1; all must
    show clean and in sync. Anything that is not goes in the report.
-6. **Report** — short, plain words:
+6. **Report** — short, plain words. NEXT says the same thing as the `NEXT SESSION` line in
+   `PROGRESS.md`. If that task still needs the owner's yes, say so in NEXT and ask for it now,
+   then write the answer into `PROGRESS.md` before closing:
    ```
    CLOSED
    SAVED:      <repo> <last commit> pushed  (one line per repo)

@@ -25,6 +25,11 @@ back to this command when the loop must follow the PROGRESS.md phase protocol
 5. **CI failure halts loop.** Before each `/next-phase`, run `/check-ci`. If red → switch active phase to "fix CI red" + bail at end of fix.
 6. **Production readiness runs on disk, not in chat.** Follow the `/autonomous` section of `rules/production-readiness.md`: tier 2 safeguards are planned bullets, their plain-English explanations go under the phase's `Safeguards added`, anything only the owner can do (account settings, tier 3 decisions) goes under `Waiting on owner` while the loop continues with other work. Never stop the loop to ask.
 7. **Model match: run only the work this session's model owns, or hand it down.** Apply the Model Gate below before every bullet. On Claude Code, work tagged for a cheaper Claude model goes to a subagent on that model; work tagged for a stronger model, or another tool, is skipped and left for later, not done on the wrong model and not a reason to stop early. The loop stops to ask for a model switch only once nothing is left for this model.
+8. **The last chat's next step comes first.** At loop start, read the newest `NEXT SESSION`
+   line in `PROGRESS.md`. If its first task waits only on the owner's yes, ask that one question
+   before any other work: they just typed the command, so they are there. This is the one
+   exception to "never stop the loop to ask". Take other work only if they say so or do not
+   answer.
 
 ## Model Gate
 
