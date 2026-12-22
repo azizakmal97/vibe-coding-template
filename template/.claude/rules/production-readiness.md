@@ -1,6 +1,33 @@
+---
+paths:
+  - "src/api/**/*"
+  - "src/server/**/*"
+  - "src/lib/server/**/*"
+  - "app/api/**/*"
+  - "pages/api/**/*"
+  - "server/**/*"
+  - "worker/**/*"
+  - "workers/**/*"
+  - "functions/**/*"
+  - "src/services/**/*"
+  - "lib/services/**/*"
+  - "services/**/*"
+  - "prisma/**/*"
+  - "drizzle/**/*"
+  - "supabase/**/*"
+  - "src/db/**/*"
+  - "lib/db/**/*"
+  - "migrations/**/*"
+  - "*.sql"
+  - "wrangler.*"
+---
+
 # Production Readiness: by Trigger, Not by Buzzword
 
-Always loaded. The owner of this project may not read code. They will ask for "a
+Loaded when server, database or deploy files are touched, and read by name from
+`AGENTS.md` rule 14, `/new-feature`, `/next-phase` and `/deploy`.
+
+The owner of this project may not read code. They will ask for "a
 pay button", never for "idempotency". Your job: recognise which production
 concerns the requested change carries, handle them at the size this app actually
 is, and tell the owner in one plain sentence what you protected them from.

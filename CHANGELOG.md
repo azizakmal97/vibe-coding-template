@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format is based on
 ## [Unreleased]
 
 ### Changed
+- **`production-readiness.md` loads only when needed.** It has `paths:` now (server, database, deploy files) instead of loading in every chat, which cost about 3.9k tokens each time, also in repos with no server. The commands and `AGENTS.md` rule 14 still open it by name. Owner (2026-12-22): new chats load too much context.
 - **Chats close their finished child chats.** New global hook `close-child-chats.mjs` (UserPromptSubmit + Stop, registered by `register-hooks.mjs`) lists the chats a chat started that are still open and holds the turn until it has checked them. Owner (2026-12-11): finished chats cluttered the sidebar. Global rules add "subagent first, new chat second": child chats report only to the chat that started them.
 - **Human figures need natural dressed proportions.** The motion, video and Blender skills ban tube/capsule bodies and stick arms in reels; use approved dressed artwork and check every human at full size.
 - **Night block removed from usage guard.** Owner request (2026-11-28). `shouldBlock()` now always returns false. Long-chat and pace-check warnings remain.
