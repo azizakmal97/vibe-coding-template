@@ -1,22 +1,21 @@
-# Enforces "close every tab you open" (owner, 2026-11-27: an ElevenLabs tab sat for hours in a
-# finished "✅ ..." Claude in Chrome group). Works through Windows UI Automation like
-# close-chrome-tab.ps1, so it needs no focus and no extension. Closes:
-#   1. every tab in a tab group whose name starts with the check mark (Claude in Chrome marks a
-#      finished task that way);
-#   2. every tab in a group named exactly "Claude" whose tab titles did not change over a short
-#      look and whose window is not in front (idle);
-#   3. a blank "New Tab" that is not in a group, in every window except the one with the most
-#      tabs, and only when more than one window is open.
-# Never touches tabs outside those cases, so the owner's own tabs stay. Only windows named
-# "... - Google Chrome" are looked at: TradingView and Gemini's headless Chrome are not in that
-# list. Always exits 0 and stops by itself after -MaxSeconds: a Stop hook must never block a turn.
-#   powershell -NoProfile -ExecutionPolicy Bypass -File close-finished-chrome-groups.ps1 [-ListOnly] [-NoIdleClaude]
+# Closes stray blank Chrome tabs that jobs leave behind. Works through Windows UI Automation like
+# close-chrome-tab.ps1, so it needs no focus and no extension. Closes only a blank "New Tab" that is
+# not in a group, when more than one window is open, and never:
+#   - in the window with the most tabs, or in the window in front (the owner may be typing in it);
+#   - the last tab of a window, because that closes the window.
+# Never closes a tab in a tab group, whatever its name. Until 2026-12-23 it closed groups marked with
+# the check mark and idle "Claude" groups, but the mark only says that a chat ended a reply: every chat
+# runs this after each reply, so one chat closed the page another had open for the owner, and his
+# whole window with it ("the site is closed by another job"). Each chat closes its own tabs.
+# The file name is from then; the Stop hook, the HQ runner and the Gemini launcher call it.
+# Only windows named "... - Google Chrome" are looked at: TradingView and Gemini's headless Chrome are
+# not in that list. Always exits 0 and stops by itself after -MaxSeconds: a Stop hook must never block a turn.
+#   powershell -NoProfile -ExecutionPolicy Bypass -File close-finished-chrome-groups.ps1 [-ListOnly]
 # -ListOnly prints what it would close. Prints one line per tab still open afterwards.
-param([switch]$ListOnly, [switch]$NoIdleClaude, [int]$MaxSeconds = 15)
+param([switch]$ListOnly, [int]$MaxSeconds = 15)
 
 $ErrorActionPreference = 'Stop'
 $deadline = (Get-Date).AddSeconds($MaxSeconds)
-$checkMark = [string][char]0x2705
 $groupMarker = ' - Part of group '
 
 try {
@@ -46,18 +45,6 @@ try {
     }
   }
 
-  function Confirm-ChromePrompt {
-    foreach ($window in Get-ChromeWindows) {
-      foreach ($button in $window.FindAll($scope::Descendants, $isButton)) {
-        if ($button.Current.ClassName -eq 'MdTextButton' -and @('Delete group', 'Leave') -contains $button.Current.Name) {
-          $button.GetCurrentPattern($invoke).Invoke()
-          return $true
-        }
-      }
-    }
-    return $false
-  }
-
   function Close-Tab($tab) {
     $find = { $tab.FindAll($scope::Descendants, $isButton) | Where-Object { $_.Current.ClassName -eq 'TabCloseButton' } | Select-Object -First 1 }
     $closeButton = & $find
@@ -69,64 +56,33 @@ try {
     }
     if (-not $closeButton) { return $false }
     $closeButton.GetCurrentPattern($invoke).Invoke()
-    # Up to two prompts can follow one close: "Delete group", then "Leave site?".
-    foreach ($attempt in 1..2) { Start-Sleep -Milliseconds 700; if (-not (Confirm-ChromePrompt)) { break } }
     return $true
   }
 
-  # Groups named "Claude" are idle when their tab titles are the same after a short wait and
-  # their window is not the one in front. Looked at once, before anything is closed.
-  $idleClaudeGroups = @{}
-  if (-not $NoIdleClaude) {
-    $snapshot = { Get-ChromeWindows | ForEach-Object { $window = $_; Get-TabInfo $window | Where-Object { $_.Group -ceq 'Claude' } | ForEach-Object { "$($window.Current.NativeWindowHandle)|$($_.Title)" } }  }
-    $before = @(& $snapshot)
-    if ($before.Count -gt 0) {
-      Start-Sleep -Seconds 3
-      $after = @(& $snapshot)
-      $front = [Native.User32]::GetForegroundWindow().ToInt64()
-      foreach ($window in Get-ChromeWindows) {
-        $handle = $window.Current.NativeWindowHandle
-        $keys = @(Get-TabInfo $window | Where-Object { $_.Group -ceq 'Claude' } | ForEach-Object { "$handle|$($_.Title)" })
-        if ($keys.Count -eq 0 -or $handle -eq $front) { continue }
-        if (@($keys | Where-Object { ($before -contains $_) -and ($after -contains $_) }).Count -eq $keys.Count) { $idleClaudeGroups[[string]$handle] = $true }
-      }
-    }
-  }
-
-  function Find-Candidate {
-    $windows = Get-ChromeWindows
-    $keeper = $null
-    if ($windows.Count -gt 1) {
-      $keeper = $windows | Sort-Object { @($_.FindAll($scope::Descendants, $isTab)).Count } -Descending | Select-Object -First 1
-    }
+  function Get-StrayBlankTabs {
+    $windows = @(Get-ChromeWindows | ForEach-Object {
+      [pscustomobject]@{ Handle = $_.Current.NativeWindowHandle; Tabs = @(Get-TabInfo $_) }
+    })
+    if ($windows.Count -lt 2) { return }
+    $front = [Native.User32]::GetForegroundWindow().ToInt64()
+    $fullest = $windows | Sort-Object { $_.Tabs.Count } -Descending | Select-Object -First 1
     foreach ($window in $windows) {
-      $handle = [string]$window.Current.NativeWindowHandle
-      foreach ($info in Get-TabInfo $window) {
-        $finished = $info.Group -and $info.Group.StartsWith($checkMark)
-        $idleClaude = $info.Group -ceq 'Claude' -and $idleClaudeGroups.ContainsKey($handle)
-        $strayBlank = -not $info.Group -and $info.Title -eq 'New Tab' -and $keeper -and ($window.Current.NativeWindowHandle -ne $keeper.Current.NativeWindowHandle)
-        if ($finished -or $idleClaude -or $strayBlank) { return $info }
-      }
+      if ($window.Handle -eq $front -or $window.Handle -eq $fullest.Handle) { continue }
+      $blank = @($window.Tabs | Where-Object { -not $_.Group -and $_.Title -eq 'New Tab' })
+      # Every tab is blank: keep one, so the window stays.
+      if ($blank.Count -eq $window.Tabs.Count) { $blank = @($blank | Select-Object -Skip 1) }
+      $blank
     }
-    return $null
   }
 
   $closed = 0
-  $skipped = @{}
+  $failed = 0
   while ((Get-Date) -lt $deadline) {
-    $candidate = Find-Candidate
-    if (-not $candidate) { break }
-    $label = "$($candidate.Title) [$($candidate.Group)]"
-    if ($ListOnly) { Write-Output "would close: $label"; break }
-    if (Close-Tab $candidate.Element) { $closed++ } else {
-      # Could not close it: remember so the loop cannot spin on it.
-      if ($skipped.ContainsKey($label)) { Write-Output "could not close: $label"; break }
-      $skipped[$label] = $true
-    }
-  }
-  if ($ListOnly) {
-    # -ListOnly shows only the first match; list the rest by walking every tab.
-    foreach ($window in Get-ChromeWindows) { foreach ($info in Get-TabInfo $window) { if ($info.Group -and $info.Group.StartsWith($checkMark)) { Write-Output "finished group tab: $($info.Title) [$($info.Group)]" } } }
+    # Looked at again after each close, because a close changes the windows.
+    $tab = Get-StrayBlankTabs | Select-Object -Skip $failed -First 1
+    if (-not $tab) { break }
+    if ($ListOnly) { Write-Output "would close: $($tab.Title)"; break }
+    if (Close-Tab $tab.Element) { $closed++ } else { $failed++ }
   }
 
   Write-Output "close-finished-chrome-groups: closed $closed tab(s)"
