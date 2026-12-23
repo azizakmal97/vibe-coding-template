@@ -24,7 +24,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -72,7 +72,7 @@ if (sourceFileCount < MIN_FILES) {
 // floods every diff. `git check-ignore` exits 0 when ignored, 1 when not, and
 // 128 outside a repo, where there is nothing to warn about.
 function warnIfGraphNotIgnored() {
-  const check = spawnSync('git', ['check-ignore', '-q', 'graphify-out/GRAPH_REPORT.md'], { cwd: ROOT });
+  const check = spawnSync('git', ['check-ignore', '-q', 'graphify-out/GRAPH_REPORT.md'], { cwd: ROOT, windowsHide: true });
   if (check.status !== 1) return;
   console.log('[graphify-bootstrap] WARNING: graphify-out/ is not git-ignored, so the graph would be committed.');
   console.log('[graphify-bootstrap]   Fix: node scripts/ensure-gitignore.mjs');
@@ -102,11 +102,21 @@ if (!rebuild) {
   process.exit(0);
 }
 
+// Five chats opened at once each rebuilt the same graph, one CPU core and a terminal window apiece
+// (owner, 23 Dec 2026: "I don't want to see blank terminal appearing"). One rebuild at a time; a lock
+// older than this belongs to a rebuild that died.
+const LOCK_MAX_MS = 15 * 60 * 1000;
+const lockFile = join(ROOT, 'graphify-out', '.rebuilding');
+if (existsSync(lockFile) && Date.now() - statSync(lockFile).mtimeMs < LOCK_MAX_MS) {
+  console.log('[graphify-bootstrap] Another chat is rebuilding the graph. Skipping.');
+  process.exit(0);
+}
+
 // Find an interpreter that can import the package. `python3` on most Unix
 // installs, `python` on Windows; the package is named graphifyy, the import
 // name is graphify.
 const python = ['python', 'python3'].find((bin) => {
-  const probe = spawnSync(bin, ['-c', 'import graphify'], { encoding: 'utf8' });
+  const probe = spawnSync(bin, ['-c', 'import graphify'], { encoding: 'utf8', windowsHide: true });
   return !probe.error && probe.status === 0;
 });
 
@@ -117,7 +127,10 @@ if (!python) {
 }
 
 console.log(`[graphify-bootstrap] ${sourceFileCount} source files. Running scoped rebuild...`);
-const run = spawnSync(python, [rebuild], { stdio: 'inherit' });
+mkdirSync(join(ROOT, 'graphify-out'), { recursive: true });
+writeFileSync(lockFile, String(process.pid));
+const run = spawnSync(python, [rebuild], { stdio: 'inherit', windowsHide: true });
+rmSync(lockFile, { force: true });
 
 const after = existsSync(report) ? statSync(report).mtimeMs : 0;
 if (run.status !== 0 || after === before) {

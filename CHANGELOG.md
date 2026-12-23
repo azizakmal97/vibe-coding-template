@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format is based on
 ## [Unreleased]
 
 ### Changed
+- **The graph rebuild opens no terminal window and runs once.** `graphify-bootstrap.mjs` starts its helpers hidden and a lock stops several chats from rebuilding the same graph at the same time. Owner (2026-12-23): "I don't want to see blank terminal appearing".
 - **The antislop checker also checks a string.** `antislop-check.mjs` exports `textFindings(text, rules)` and `loadProjectRules(folder)`, so a job can check a comment or reply before posting it with the same rules; checking files works as before. Owner (2026-12-23): automatic comments had em dashes.
 - **The next chat starts where the last one said.** `/close` must give the owner the same next step as `PROGRESS.md`, and ask for any yes it still needs before closing. `/autonomous` asks for a waiting yes before it picks other work. Owner (2026-12-22): a chat promised one task and the next chat did another.
 - **Shorter model rules, Opus 5.6 and Sonnet 5.6.** `global-setup/CLAUDE.md` §1 drops the price, benchmark, DeepSeek, Gemini and GLM tables (about 11,000 characters in every chat). Sessions on the owner's non-Claude launchers skip the Claude model rules and just do the work. The project pin is `claude-sonnet-5-6`. Owner, 2026-12-22.
