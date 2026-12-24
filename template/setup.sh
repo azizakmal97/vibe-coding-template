@@ -48,6 +48,8 @@ mkdir -p \
   .claude/skills/design-system \
   .claude/skills/caveman-default \
   .claude/skills/security-audit \
+  .claude/skills/verify \
+  .claude/output-styles \
   .zcode/hooks \
   .zcode/.zcode-plugin \
   .cursor/rules \
@@ -139,12 +141,15 @@ declare -A FILES=(
   [".claude/rules/memory.md"]=".claude/rules/memory.md"
   [".claude/rules/production-readiness.md"]=".claude/rules/production-readiness.md"
   ["memory/MEMORY.md"]="memory/MEMORY.md"
+  # output styles
+  [".claude/output-styles/owner-short.md"]=".claude/output-styles/owner-short.md"
   # skills
   [".claude/skills/design-system/SKILL.md"]=".claude/skills/design-system/SKILL.md"
   [".claude/skills/caveman-default/SKILL.md"]=".claude/skills/caveman-default/SKILL.md"
   [".claude/skills/security-audit/SKILL.md"]=".claude/skills/security-audit/SKILL.md"
   [".claude/skills/security-audit/CHECKLISTS.md"]=".claude/skills/security-audit/CHECKLISTS.md"
   [".claude/skills/security-audit/NOTICE.md"]=".claude/skills/security-audit/NOTICE.md"
+  [".claude/skills/verify/SKILL.md"]=".claude/skills/verify/SKILL.md"
   # zcode — static half; commands/agents/skills/hooks.json are generated below
   [".zcode/README.md"]=".zcode/README.md"
   [".zcode/config.json"]=".zcode/config.json"
@@ -173,6 +178,8 @@ declare -A FILES=(
   ["docs/LEARN_FULLSTACK.template.md"]="docs/LEARN_FULLSTACK.template.md"
   ["docs/PRODUCTION_READINESS_PLAIN.template.md"]="docs/PRODUCTION_READINESS_PLAIN.template.md"
   ["docs/HEADLESS_JOBS.template.md"]="docs/HEADLESS_JOBS.template.md"
+  ["docs/PRODUCT.template.md"]="docs/PRODUCT.template.md"
+  ["docs/THREAT_MODEL.template.md"]="docs/THREAT_MODEL.template.md"
 )
 
 echo ""

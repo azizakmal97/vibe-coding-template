@@ -21,7 +21,8 @@ the file in `specs/` for the feature you just built. No spec, or `none`: say "no
 1. Read the spec. List every acceptance test (`A#`), story and edge case.
 2. For each, find evidence: a passing test that really exercises that item, or
    the code path, cited as `file:line`. A green suite alone proves nothing. If no
-   test covers the item, say so and cite the code instead.
+   test covers the item, say so and cite the code instead. For anything a person
+   sees or uses, follow `.claude/skills/verify/SKILL.md` and look at the real thing.
 3. Mark each one `met`, `partial` or `missing`.
 4. Search for anything built that the spec lists under Out of scope. Flag it.
 5. Never edit source code in this command.

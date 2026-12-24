@@ -47,7 +47,10 @@ Upstream: https://github.com/azizakmal97/vibe-coding-template (public, no login)
 `CLAUDE.md`, `PROGRESS.md`, `memory/`, `settings.json` (except the hook merge
 in Phase 3, and adding `"outputStyle": "Owner Short"` when the key is missing), `identity.json`, `package-manager.json`, `file-budgets.json`,
 `.audit-accepted.json`, `preset commands.json`, `anti-slop/` (rules.json, gate
-reports, audits), anything under `src/`, `.env*`.
+reports, audits), `docs/PRODUCT.md`, `docs/THREAT_MODEL.md`, anything under `src/`, `.env*`.
+
+`.claude/skills/verify/SKILL.md` is this project's own recipe. Copy it in only when it is
+missing or still says `SETUP REQUIRED`, never over a filled one.
 
 ## Retired hooks
 

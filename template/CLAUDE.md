@@ -268,6 +268,9 @@ See `rules/methodology.md` for concrete examples.
 | `PROGRESS.md` | WHERE + HOW to resume. Updated every phase change. |
 | `CLAUDE.md` §13 | Session-start protocol gate (this section). |
 | `specs/<slug>.md` | WHAT one feature must do, and how we know it's done. |
+| `.claude/skills/verify/SKILL.md` | HOW to run this project and see a change work. |
+| `docs/PRODUCT.md` | Who it is for, what matters most, what it won't do. |
+| `docs/THREAT_MODEL.md` | What must be protected, from whom, and what is accepted. |
 | `docs/HANDOVER.md` | Plain-language owner doc (for non-coder maintainer). |
 | `docs/ARCHITECTURE_PLAIN.md` | Plain-language architecture (for non-coder). |
 | `docs/FINDINGS_AND_PLAN_PLAIN.md` | Plain-language audit (for non-coder). |

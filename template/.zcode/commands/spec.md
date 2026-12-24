@@ -19,7 +19,7 @@ money, auth or personal data.
 
 ## Steps
 
-1. Read `CLAUDE.md` and any existing `specs/*.md`. Reuse their words for the same things.
+1. Read `CLAUDE.md`, `docs/PRODUCT.md` if it exists and any existing `specs/*.md`. Reuse their words for the same things.
 2. Draft the file from the skeleton below. Fill what the request already answers.
 3. Scan the draft for gaps: scope and roles (who can do what), data and its
    lifecycle, error / empty / loading states, security and privacy, outside

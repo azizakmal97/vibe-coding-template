@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format is based on
 ## [Unreleased]
 
 ### Changed
+- **Each project carries its own self-check, product page and threat model.** New `.claude/skills/verify/` (how to run this project, what to look at, what must never happen while checking), `docs/PRODUCT.template.md` and `docs/THREAT_MODEL.template.md`. `AGENTS.md` rule 18, `/done-check`, `/spec` and `/security-audit` point at them, and `/update-template` never overwrites a filled recipe. From Boris Cherny's tips of 2026-12-24; owner (2026-12-25): "do what u recommend".
 - **The graph rebuild opens no terminal window and runs once.** `graphify-bootstrap.mjs` starts its helpers hidden and a lock stops several chats from rebuilding the same graph at the same time. Owner (2026-12-23): "I don't want to see blank terminal appearing".
 - **The antislop checker also checks a string.** `antislop-check.mjs` exports `textFindings(text, rules)` and `loadProjectRules(folder)`, so a job can check a comment or reply before posting it with the same rules; checking files works as before. Owner (2026-12-23): automatic comments had em dashes.
 - **The next chat starts where the last one said.** `/close` must give the owner the same next step as `PROGRESS.md`, and ask for any yes it still needs before closing. `/autonomous` asks for a waiting yes before it picks other work. Owner (2026-12-22): a chat promised one task and the next chat did another.
@@ -40,6 +41,7 @@ All notable changes to this project are documented here. The format is based on
 - **`docs/HEADLESS_JOBS.template.md`: how to run unattended agent work.** One fresh `claude -p` per job, started by a scheduler, with the nine rules that keep it reliable.
 
 ### Fixed
+- **New projects get the short-replies style.** `.claude/output-styles/owner-short.md` was in neither setup list, so `settings.json` named a style that was never copied.
 - **A session switched from the phone no longer announces the old model.** The phone's model switch does apply, but the desktop app keeps showing the old model in two places: its `get_session` readout and its own system prompt line `This iteration of Claude is ...`. A Sonnet 5.5 session read both, announced itself as Fable 5.2 at high effort and took Fable work. The rules (`global-setup/CLAUDE.md`, `template/CLAUDE.md`, `/autonomous`, `user-prompt-owner-rule.js`) now name the one line that is always right: `You are powered by the model named <X>.`
 - **The ZCode sync no longer drops ZCode's shell tool names.** `sync-zcode.mjs` widened only a matcher that was exactly `Bash`, so the `Bash|PowerShell` matcher would have regenerated the post-commit hooks without `Shell|Terminal|RunCommand`. It now widens each tool in the matcher.
 - **Commits made in PowerShell now auto-push.** The post-commit hooks were registered for Bash only, so on Windows a PowerShell commit stayed local. Re-running `setup.ps1` updates an existing install.

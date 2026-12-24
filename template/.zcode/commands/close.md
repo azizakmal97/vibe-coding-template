@@ -23,6 +23,14 @@ step; say "nothing to do" for a step that has none, never skip it silently.
    - Where the repo has a weekly "Security Scan" workflow:
      `gh run list --workflow "Security Scan" --limit 1`. Red goes under STILL OWED
      (it runs weekly, so `/check-ci`'s last five runs miss it).
+   - Graph: if the repo ships `scripts/graphify-bootstrap.mjs`, run it after the
+     last commit (`node scripts/graphify-bootstrap.mjs`). It self-skips when the
+     graph is under 7 days old with the same source files, or the repo has fewer
+     than 50 source files, so it is cheap. This is the refresh that still happens
+     when commits were made outside Claude Code, where the SessionStart and
+     post-commit hooks never fire. If it prints `unknown command`, or
+     `GRAPH_REPORT.md` did not change even though source files did, this repo's
+     copy is old: say so and tell the owner to run `/update-template` here once.
 2. **Project records.** Update only what this session changed:
    - `PROGRESS.md`: tick finished bullets, mark the active phase, add a resume
      note (`continue from bullet N; last touched <file>`) for anything unfinished.
@@ -40,7 +48,9 @@ step; say "nothing to do" for a step that has none, never skip it silently.
    never `rm`. Leave no subagent or side session running without telling the owner.
 5. **Final check.** Re-run `git status -sb` on every repo from step 1; all must
    show clean and in sync. Anything that is not goes in the report.
-6. **Report** — short, plain words:
+6. **Report** — short, plain words. NEXT says the same thing as the `NEXT SESSION` line in
+   `PROGRESS.md`. If that task still needs the owner's yes, say so in NEXT and ask for it now,
+   then write the answer into `PROGRESS.md` before closing:
    ```
    CLOSED
    SAVED:      <repo> <last commit> pushed  (one line per repo)

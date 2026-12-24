@@ -68,7 +68,9 @@ A single run finds roughly half of what repeated runs find, so re-audit after bi
 
 ## Phase 1: Recon (parent)
 
-Read `graphify-out/GRAPH_REPORT.md` first if it exists, then the entry points. Write
+Read `graphify-out/GRAPH_REPORT.md` first if it exists, then `docs/THREAT_MODEL.md` (what the
+owner accepts on purpose is not a finding; check that each defence it names is still there),
+then the entry points. Write
 the "System map" section of the report, at most about 600 words:
 
 1. **Principals**: anonymous visitor, signed-in user, workspace member by role, owner or
