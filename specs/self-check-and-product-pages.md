@@ -2,6 +2,8 @@
 
 Date: 2026-12-25 · Status: agreed
 
+Done-check: 1 GAPS 2026-12-25 (A7 and A8: SpendKu's weekly job is set for Sundays 05:00 Malaysia time and has not run yet; look at its first run on 27 December. A1: both setup scripts tried in empty folders. A2: every recipe says which steps were run and which were not; SpendKu's was run from a clean copy, its page test passed. A3 and A4: the lines are in the template and in all 14 projects. A5: 14 projects, every file named in the pages exists. A6: pages read against the projects' own files, guesses marked)
+
 Owner's words: "do what u recommend" and "u can implement and optimize other projects too" (2026-12-25), after
 reading Boris Cherny's twelve tips (https://x.com/bcherny/status/2135821781680509089, tips 4, 5 and 8).
 
