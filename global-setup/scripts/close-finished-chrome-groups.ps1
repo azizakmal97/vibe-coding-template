@@ -1,8 +1,12 @@
 # Closes stray blank Chrome tabs that jobs leave behind. Works through Windows UI Automation like
 # close-chrome-tab.ps1, so it needs no focus and no extension. Closes only a blank "New Tab" that is
-# not in a group, when more than one window is open, and never:
-#   - in the window with the most tabs, or in the window in front (the owner may be typing in it);
-#   - the last tab of a window, because that closes the window.
+# not in a group:
+#   - beside other tabs: only when more than one window is open, and never in the window with the most tabs or
+#     in the window in front (the owner may be typing in it);
+#   - a window that holds nothing but blank tabs closes whole, also when it is the only window. When a chat
+#     closes its last page, Chrome puts a blank tab in its place, and that window stayed open for good (owner,
+#     2026-12-25). It must still be blank 3 seconds later, because a chat that starts has a blank tab for a
+#     moment, and one in front closes only after nobody touched the PC for a minute.
 # Never closes a tab in a tab group, whatever its name. Until 2026-12-23 it closed groups marked with
 # the check mark and idle "Claude" groups, but the mark only says that a chat ended a reply: every chat
 # runs this after each reply, so one chat closed the page another had open for the owner, and his
@@ -20,7 +24,12 @@ $groupMarker = ' - Part of group '
 
 try {
   Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-  Add-Type -Namespace Native -Name User32 -MemberDefinition '[System.Runtime.InteropServices.DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();'
+  Add-Type -Namespace Native -Name User32 -MemberDefinition @'
+[System.Runtime.InteropServices.DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();
+[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)] public struct LastInput { public uint Size; public uint Tick; }
+[System.Runtime.InteropServices.DllImport("user32.dll")] public static extern bool GetLastInputInfo(ref LastInput info);
+public static uint IdleSeconds() { var info = new LastInput { Size = 8 }; return GetLastInputInfo(ref info) ? unchecked((uint)System.Environment.TickCount - info.Tick) / 1000 : 0; }
+'@
   $automation = [System.Windows.Automation.AutomationElement]
   $scope = [System.Windows.Automation.TreeScope]
   $invoke = [System.Windows.Automation.InvokePattern]::Pattern
@@ -59,6 +68,17 @@ try {
     return $true
   }
 
+  # Windows with only blank tabs, by handle.
+  function Get-BlankWindows {
+    $front = [Native.User32]::GetForegroundWindow().ToInt64()
+    foreach ($window in Get-ChromeWindows) {
+      $handle = $window.Current.NativeWindowHandle
+      if ($handle -eq $front -and [Native.User32]::IdleSeconds() -lt 60) { continue }
+      $tabs = @(Get-TabInfo $window)
+      if ($tabs.Count -and -not ($tabs | Where-Object { $_.Group -or $_.Title -ne 'New Tab' })) { [pscustomobject]@{ Handle = $handle; Element = $window; Count = $tabs.Count } }
+    }
+  }
+
   function Get-StrayBlankTabs {
     $windows = @(Get-ChromeWindows | ForEach-Object {
       [pscustomobject]@{ Handle = $_.Current.NativeWindowHandle; Tabs = @(Get-TabInfo $_) }
@@ -69,9 +89,8 @@ try {
     foreach ($window in $windows) {
       if ($window.Handle -eq $front -or $window.Handle -eq $fullest.Handle) { continue }
       $blank = @($window.Tabs | Where-Object { -not $_.Group -and $_.Title -eq 'New Tab' })
-      # Every tab is blank: keep one, so the window stays.
-      if ($blank.Count -eq $window.Tabs.Count) { $blank = @($blank | Select-Object -Skip 1) }
-      $blank
+      # Every tab is blank: Get-BlankWindows decides about the whole window.
+      if ($blank.Count -lt $window.Tabs.Count) { $blank }
     }
   }
 
@@ -83,6 +102,17 @@ try {
     if (-not $tab) { break }
     if ($ListOnly) { Write-Output "would close: $($tab.Title)"; break }
     if (Close-Tab $tab.Element) { $closed++ } else { $failed++ }
+  }
+
+  $seenBlank = @(Get-BlankWindows | ForEach-Object { $_.Handle })
+  if ($seenBlank.Count) {
+    Start-Sleep -Seconds 3
+    foreach ($window in @(Get-BlankWindows | Where-Object { $_.Handle -in $seenBlank })) {
+      if ($ListOnly) { Write-Output "would close: a window with only blank tabs"; continue }
+      $window.Element.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close()
+      $closed += $window.Count
+    }
+    Start-Sleep -Milliseconds 500
   }
 
   Write-Output "close-finished-chrome-groups: closed $closed tab(s)"
