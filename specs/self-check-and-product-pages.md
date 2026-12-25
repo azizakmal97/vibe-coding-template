@@ -2,7 +2,7 @@
 
 Date: 2026-12-25 · Status: agreed
 
-Done-check: 1 GAPS 2026-12-25 (A7 and A8: SpendKu's weekly job is set for Sundays 05:00 Malaysia time and has not run yet; look at its first run on 27 December. A1: both setup scripts tried in empty folders. A2: every recipe says which steps were run and which were not; SpendKu's was run from a clean copy, its page test passed. A3 and A4: the lines are in the template and in all 14 projects. A5: 14 projects, every file named in the pages exists. A6: pages read against the projects' own files, guesses marked)
+Done-check: 1 GAPS 2026-12-25 (A7 and A8: the weekly job, Sundays 05:00 Malaysia time, covers 13 projects since the owner asked "why u make spendku only?"; a read-only trial on 25 December opened all 13; its first real run is 27 December. A1: both setup scripts tried in empty folders. A2: every recipe says which steps were run and which were not; SpendKu's was run from a clean copy, its page test passed. A3 and A4: the lines are in the template and in all 14 projects. A5: 14 projects, every file named in the pages exists. A6: pages read against the projects' own files, guesses marked)
 
 Owner's words: "do what u recommend" and "u can implement and optimize other projects too" (2026-12-25), after
 reading Boris Cherny's twelve tips (https://x.com/bcherny/status/2135821781680509089, tips 4, 5 and 8).
@@ -27,10 +27,11 @@ Why P2: without it an agent guesses, and guesses too carefully or not carefully 
 - A6. Given either page, when it states something about the project, then the code or an owner decision supports it,
   and a guess is marked as a guess.
 
-### S3 (P2): SpendKu gets a small weekly clean-up
+### S3 (P2): the projects get a small weekly clean-up
 Why P2: small rot piles up between features.
 
-- A7. Given the weekly time, when the job runs, then it proposes its changes for approval, and never changes the live
+- A7. Given the weekly time, when the job runs, then it takes the two of 13 projects whose code changed most and have no
+  clean-up waiting, proposes its changes for approval, and never changes the live
   app, the database or `main`.
 - A8. Given nothing worth fixing, when the job runs, then it says so and changes nothing.
 
@@ -41,7 +42,8 @@ Why P2: small rot piles up between features.
 
 ## Out of scope
 - Moving work to the cloud, apart from the weekly job.
-- Weekly jobs for other projects, until SpendKu's has shown what it costs.
+- A weekly job for each project: one job takes turns, so the plan limit is not spent on quiet projects.
+- Weekly clean-up of projects the cloud cannot reach (no GitHub copy of the owner's own) or that hold only notes.
 - Shortening the existing rule files.
 
 ## Assumptions
