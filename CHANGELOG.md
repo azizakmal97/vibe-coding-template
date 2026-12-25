@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format is based on
 ## [Unreleased]
 
 ### Changed
+- **A Chrome window left blank is closed.** `close-finished-chrome-groups.ps1` now closes a window that holds only blank tabs, also the last one: Chrome puts a blank tab in place of the last page a chat closes, and that window stayed open. It waits 3 seconds and leaves a window in front alone while the PC is in use. Owner request, 2026-12-25.
 - **Each project carries its own self-check, product page and threat model.** New `.claude/skills/verify/` (how to run this project, what to look at, what must never happen while checking), `docs/PRODUCT.template.md` and `docs/THREAT_MODEL.template.md`. `AGENTS.md` rule 18, `/done-check`, `/spec` and `/security-audit` point at them, and `/update-template` never overwrites a filled recipe. From Boris Cherny's tips of 2026-12-24; owner (2026-12-25): "do what u recommend".
 - **The graph rebuild opens no terminal window and runs once.** `graphify-bootstrap.mjs` starts its helpers hidden and a lock stops several chats from rebuilding the same graph at the same time. Owner (2026-12-23): "I don't want to see blank terminal appearing".
 - **The antislop checker also checks a string.** `antislop-check.mjs` exports `textFindings(text, rules)` and `loadProjectRules(folder)`, so a job can check a comment or reply before posting it with the same rules; checking files works as before. Owner (2026-12-23): automatic comments had em dashes.
